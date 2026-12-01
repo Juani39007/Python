@@ -268,3 +268,13 @@ Cada meteorito gira mientras cae, y los choques miran los **píxeles reales** de
 - Una máscara (`pygame.mask.from_surface()`) es un mapa de qué píxeles de una imagen son sólidos y cuáles transparentes.
 - El jugador, las balas y los meteoritos tienen ahora un atributo `mask`. La del meteorito se vuelve a calcular cada vez que gira.
 - En `main.py`, `rect.colliderect()` se cambia por `pygame.sprite.collide_mask(a, b)`, que compara las dos máscaras y solo da choque si se tocan píxeles sólidos.
+
+### Reto 18 — Meteoritos que se parten
+
+Al destruir un meteorito grande (40 píxeles o más) se rompe en **dos trozos de la mitad de tamaño**: uno sale hacia la izquierda y otro hacia la derecha. Los trozos pequeños ya no se rompen.
+
+- El constructor de `Obstacle` acepta ahora tres datos opcionales: `size`, `center` y `speed_x`. Los meteoritos normales no los reciben y salen como antes, pero los trozos reciben su tamaño, la posición del meteorito roto y su velocidad lateral.
+- `move()` suma también `speed_x` a la posición horizontal (para los meteoritos normales vale 0).
+- Nuevo método `split()`: si el meteorito mide menos de `METEOR_SPLIT_SIZE` devuelve una lista vacía. Si no, devuelve una lista con dos meteoritos nuevos de la mitad de tamaño, uno con velocidad lateral negativa (izquierda) y otro positiva (derecha).
+- En `main.py`, al destruir un meteorito se añade `obstacles.extend(obstacle.split())`, que mete los trozos en la lista (o nada, si era pequeño).
+- Nuevas constantes en `config.py`: `METEOR_SPLIT_SIZE` y `METEOR_PIECE_SPEED`.

@@ -65,3 +65,7 @@ DAMAGE_SOUND = "sfx_shieldDown.ogg"  # Sound when a player loses a life
 
 # Reto 17
 METEOR_MAX_ROTATION = 3  # Maximum degrees a meteor rotates per frame
+
+# Reto 18
+METEOR_SPLIT_SIZE = 40  # Meteors of this size or bigger break into two pieces
+METEOR_PIECE_SPEED = 2  # Sideways speed of each piece (one goes left and the other right)

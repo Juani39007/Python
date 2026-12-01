@@ -168,6 +168,7 @@ while running:
             for obstacle in obstacles[:]:
                 if pygame.sprite.collide_mask(bullet, obstacle):  # Reto 17: precise collision
                     obstacles.remove(obstacle)
+                    obstacles.extend(obstacle.split())  # Reto 18: big meteors break into two pieces
                     score += METEOR_POINTS
                     explosion_sound.play()  # Reto 16
                     high_score = max(high_score, score)
