@@ -4,12 +4,17 @@ from player import Player
 from obstacle import Obstacle
 from powerup import PowerUp
 from scores import top_scores, save_score
+from assets import load_image
 
 # Initialize Pygame
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Moving Player Game")
 clock = pygame.time.Clock()
+
+# Reto 14
+# Background image stretched to the width of the window (it is square, so it also covers the height)
+background = load_image(BACKGROUND_IMAGE, width=WIDTH)
 
 # Create a player object
 player = Player(375, 530)
@@ -167,7 +172,8 @@ while running:
         if num_players == 2 and player2.is_alive():
             player2.moveWASD()  # Update the second player's position
 
-    screen.fill(BACKGROUND_COLOR)  # Blue background
+    # Reto 14
+    screen.blit(background, (0, 0))  # Draw the space background
 
     # Player count selection screen
     if selecting_players:

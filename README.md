@@ -217,3 +217,11 @@ Los récords se guardan en el archivo `scores.txt`. Al terminar cada partida se 
 - Al iniciar el juego se lee el fichero y la pantalla de selección de jugadores muestra el **TOP 5**. Tras guardar se vuelve a leer, así que la nueva puntuación aparece en el ranking al volver a esa pantalla.
 - El **High Score** del Reto 9 se inicializa ahora con la mejor puntuación del fichero, de modo que se conserva también entre ejecuciones.
 - `scores.txt` se añade a `.gitignore`, ya que son datos locales de cada equipo.
+
+### Reto 14 — Fondo del juego
+
+El fondo negro se cambia por una imagen del espacio del paquete de Kenney.
+
+- Nueva constante `BACKGROUND_IMAGE` en `config.py` con el nombre de la imagen.
+- En `main.py` la imagen se carga una vez con `load_image(BACKGROUND_IMAGE, width=WIDTH)`. La imagen es cuadrada, así que al estirarla al ancho de la ventana (800) también mide 800 de alto y cubre toda la ventana.
+- En cada fotograma, `screen.fill(BACKGROUND_COLOR)` se sustituye por `screen.blit(background, (0, 0))`.
