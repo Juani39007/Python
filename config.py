@@ -52,3 +52,8 @@ METEOR_IMAGE = ["meteorBrown_big1.png", "meteorBrown_big2.png", "meteorBrown_big
 SPEED_POWERUP_IMAGE = "powerupYellow_bolt.png"  # Speed power-up
 SHIELD_POWERUP_IMAGE = "pill_green.png"  # Shield power-up
 LIFE_POWERUP_IMAGE = "powerupBlue_shield.png"  # Life power-up
+
+# Reto 15
+BULLET_IMAGE = "laserBlue01.png"  # Laser image of the player shots
+BULLET_SPEED = 10  # Pixels per frame of the shots
+METEOR_POINTS = 5  # Extra points for destroying a meteor

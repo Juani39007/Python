@@ -1,6 +1,8 @@
 import pygame
 from config import *
 from assets import load_image
+# Reto 15
+from bullet import Bullet
 
 
 
@@ -129,3 +131,8 @@ class Player:
         surface.blit(self.image, self.rect)
         if self.has_shield(now):
             pygame.draw.rect(surface, (255, 255, 255), self.rect.inflate(12, 12), 3)
+
+    # Reto 15
+    def shoot(self):
+        """Create a bullet that leaves from the nose of the ship and goes up"""
+        return Bullet(self.rect.centerx, self.rect.top, BULLET_IMAGE, -BULLET_SPEED)

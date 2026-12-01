@@ -26,6 +26,8 @@ active_players = []  # Players taking part in the current game
 
 obstacles = [] # List to store obstacles
 powerups = []  # List to store the power-ups falling on screen
+# Reto 15
+bullets = []  # Shots fired by the players
 
 # Game clock: milliseconds of real play. It only advances while the game is running,
 # so pauses, menus and the game over screen never count towards any timer.
@@ -76,6 +78,14 @@ while running:
                     player_name = player_name[:-1]
                 elif event.unicode.isprintable() and event.unicode not in ("", ";") and len(player_name) < MAX_NAME_LENGTH:
                     player_name += event.unicode  # ";" is not allowed because it separates name and score in the file
+        # Reto 15
+        # Shoot: SPACE for player 1 and F for player 2 (one shot per key press)
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and not game_over and not paused:
+            if player.is_alive():
+                bullets.append(player.shoot())
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_f and not game_over and not paused:
+            if num_players == 2 and player2.is_alive():
+                bullets.append(player2.shoot())
         # Toggle pause with ESC (only while the game is still running)
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE and not game_over:
             paused = not paused
@@ -90,6 +100,7 @@ while running:
             score = 0
             obstacles = []
             powerups = []
+            bullets = []  # Reto 15
             for each_player in (player, player2):
                 each_player.reset_position()
                 each_player.reset_lives()
@@ -140,6 +151,21 @@ while running:
             elif not powerup.is_off_screen():
                 remaining_powerups.append(powerup)
         powerups = remaining_powerups
+
+        # Reto 15
+        # Move the bullets. A bullet that touches a meteor destroys it and gives extra points
+        for bullet in bullets[:]:  # [:] loops over a copy, so items can be removed from the real list
+            bullet.move()
+            hit = False
+            for obstacle in obstacles[:]:
+                if bullet.rect.colliderect(obstacle.rect):
+                    obstacles.remove(obstacle)
+                    score += METEOR_POINTS
+                    high_score = max(high_score, score)
+                    hit = True
+                    break  # One bullet only destroys one meteor
+            if hit or bullet.is_off_screen():
+                bullets.remove(bullet)
 
         # Update the position of each obstacle
         for obstacle in obstacles:
@@ -204,6 +230,10 @@ while running:
 
     for powerup in powerups:
         powerup.draw(screen, small_font)  # Draw each power-up
+
+    # Reto 15
+    for bullet in bullets:
+        bullet.draw(screen)  # Draw each shot
 
     # Display the score
 

@@ -225,3 +225,14 @@ El fondo negro se cambia por una imagen del espacio del paquete de Kenney.
 - Nueva constante `BACKGROUND_IMAGE` en `config.py` con el nombre de la imagen.
 - En `main.py` la imagen se carga una vez con `load_image(BACKGROUND_IMAGE, width=WIDTH)`. La imagen es cuadrada, así que al estirarla al ancho de la ventana (800) también mide 800 de alto y cubre toda la ventana.
 - En cada fotograma, `screen.fill(BACKGROUND_COLOR)` se sustituye por `screen.blit(background, (0, 0))`.
+
+### Reto 15 — Disparar y destruir meteoritos
+
+El jugador 1 dispara con **ESPACIO** y el jugador 2 con **F**. Si un disparo toca un meteorito, el meteorito desaparece y se suman **5 puntos extra** (esquivarlo sigue dando 1).
+
+- Nueva clase `Bullet` en `bullet.py`: guarda su imagen, su `rect` y su velocidad. `move()` la mueve en vertical y `is_off_screen()` dice si ha salido por arriba o por abajo. La velocidad negativa sube y la positiva baja (la usarán los enemigos en el Reto 19).
+- Nuevo método `Player.shoot()`, que crea una bala en la punta de la nave (`rect.top`) con velocidad `-BULLET_SPEED`.
+- En `main.py`, cada pulsación de ESPACIO o F (evento `KEYDOWN`) añade una bala a la lista `bullets`. Se usa el evento, y no `key.get_pressed()`, para que salga un disparo por pulsación y no una ráfaga.
+- En cada fotograma se mueve cada bala y se comprueba si toca algún meteorito. Si lo toca, se borran los dos y se suman `METEOR_POINTS`. Las balas que salen de la pantalla también se borran.
+- El bucle recorre `bullets[:]`, que es una copia de la lista, para poder borrar elementos de la lista original sin saltarse ninguno.
+- Nuevas constantes en `config.py`: `BULLET_IMAGE`, `BULLET_SPEED` y `METEOR_POINTS`.
