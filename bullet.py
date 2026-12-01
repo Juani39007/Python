@@ -11,6 +11,7 @@ class Bullet:
     def __init__(self, x, y, image_name, speed):
         self.image = load_image(image_name)
         self.rect = self.image.get_rect(center=(x, y))
+        self.mask = pygame.mask.from_surface(self.image)  # Reto 17: solid pixels of the laser
         self.speed = speed  # Negative goes up (player), positive goes down (enemy)
 
     def move(self):

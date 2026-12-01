@@ -62,3 +62,6 @@ METEOR_POINTS = 5  # Extra points for destroying a meteor
 SHOOT_SOUND = "sfx_laser1.ogg"  # Sound when a player shoots
 EXPLOSION_SOUND = "explosion.wav"  # Sound when a meteor is destroyed
 DAMAGE_SOUND = "sfx_shieldDown.ogg"  # Sound when a player loses a life
+
+# Reto 17
+METEOR_MAX_ROTATION = 3  # Maximum degrees a meteor rotates per frame

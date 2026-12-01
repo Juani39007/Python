@@ -166,7 +166,7 @@ while running:
             bullet.move()
             hit = False
             for obstacle in obstacles[:]:
-                if bullet.rect.colliderect(obstacle.rect):
+                if pygame.sprite.collide_mask(bullet, obstacle):  # Reto 17: precise collision
                     obstacles.remove(obstacle)
                     score += METEOR_POINTS
                     explosion_sound.play()  # Reto 16
@@ -181,7 +181,7 @@ while running:
             obstacle.move()
             # A hit costs one life; the invulnerability time prevents losing several lives at once
             for alive_player in alive_players:
-                if alive_player.rect.colliderect(obstacle.rect):
+                if pygame.sprite.collide_mask(alive_player, obstacle):  # Reto 17: precise collision
                     if alive_player.take_hit(game_time):  # True only when a life is really lost
                         damage_sound.play()  # Reto 16
 

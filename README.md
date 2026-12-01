@@ -251,3 +251,20 @@ Se han añadido tres sonidos: al **disparar**, al **destruir un meteorito** (exp
 - En `main.py` cada sonido se carga una sola vez al empezar con `pygame.mixer.Sound(find_asset(...))`, y se reproduce con `.play()` en el momento adecuado.
 - El paquete de Kenney no trae ningún sonido de explosión, así que `explosion.wav` se ha generado con un pequeño script de Python.
 - `take_hit()` ya devolvía `True` solo cuando de verdad se pierde una vida (si el jugador es invulnerable devuelve `False`). Se usa para que el sonido de daño suene una vez y no en cada fotograma que el meteorito sigue tocando la nave.
+
+### Reto 17 — Meteoritos que giran y colisiones precisas
+
+Cada meteorito gira mientras cae, y los choques miran los **píxeles reales** de las imágenes en lugar del rectángulo, así que las esquinas transparentes ya no cuentan.
+
+**Giro:**
+
+- Cada `Obstacle` tiene un ángulo (`angle`) y una velocidad de giro aleatoria de 1 a 3 grados por fotograma (`rotation_speed`), que se multiplica por 1 o por -1 para elegir el sentido.
+- En `move()` se suma la velocidad al ángulo y se gira la imagen con `pygame.transform.rotate()`.
+- Siempre se gira la imagen original (`original_image`), porque si se girara una imagen ya girada se iría estropeando.
+- Una imagen girada es más grande (sobresalen las esquinas), así que se guarda el centro antes de girar y el nuevo `rect` se crea en ese mismo centro. Si no, el meteorito se movería de sitio.
+
+**Colisiones precisas:**
+
+- Una máscara (`pygame.mask.from_surface()`) es un mapa de qué píxeles de una imagen son sólidos y cuáles transparentes.
+- El jugador, las balas y los meteoritos tienen ahora un atributo `mask`. La del meteorito se vuelve a calcular cada vez que gira.
+- En `main.py`, `rect.colliderect()` se cambia por `pygame.sprite.collide_mask(a, b)`, que compara las dos máscaras y solo da choque si se tocan píxeles sólidos.

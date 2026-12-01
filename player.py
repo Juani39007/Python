@@ -13,6 +13,7 @@ class Player:
         """Initialize the player with a position and a ship image"""
         self.image = load_image(image_name, width=PLAYER_WIDTH)
         self.rect = self.image.get_rect(topleft=(x, y))
+        self.mask = pygame.mask.from_surface(self.image)  # Reto 17: solid pixels of the ship
         self.start_position = (x, y)  # Remember the spawn point for restarts
         self.color = color
         self.speed = speed
