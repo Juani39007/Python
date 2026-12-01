@@ -4,7 +4,7 @@ from player import Player
 from obstacle import Obstacle
 from powerup import PowerUp
 from scores import top_scores, save_score
-from assets import load_image
+from assets import load_image, find_asset
 
 # Initialize Pygame
 pygame.init()
@@ -15,6 +15,12 @@ clock = pygame.time.Clock()
 # Reto 14
 # Background image stretched to the width of the window (it is square, so it also covers the height)
 background = load_image(BACKGROUND_IMAGE, width=WIDTH)
+
+# Reto 16
+# Sound effects (find_asset looks for the file inside the assets folder)
+shoot_sound = pygame.mixer.Sound(find_asset(SHOOT_SOUND))
+explosion_sound = pygame.mixer.Sound(find_asset(EXPLOSION_SOUND))
+damage_sound = pygame.mixer.Sound(find_asset(DAMAGE_SOUND))
 
 # Create a player object
 player = Player(375, 530)
@@ -83,9 +89,11 @@ while running:
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and not game_over and not paused:
             if player.is_alive():
                 bullets.append(player.shoot())
+                shoot_sound.play()  # Reto 16
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_f and not game_over and not paused:
             if num_players == 2 and player2.is_alive():
                 bullets.append(player2.shoot())
+                shoot_sound.play()  # Reto 16
         # Toggle pause with ESC (only while the game is still running)
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE and not game_over:
             paused = not paused
@@ -161,6 +169,7 @@ while running:
                 if bullet.rect.colliderect(obstacle.rect):
                     obstacles.remove(obstacle)
                     score += METEOR_POINTS
+                    explosion_sound.play()  # Reto 16
                     high_score = max(high_score, score)
                     hit = True
                     break  # One bullet only destroys one meteor
@@ -173,7 +182,8 @@ while running:
             # A hit costs one life; the invulnerability time prevents losing several lives at once
             for alive_player in alive_players:
                 if alive_player.rect.colliderect(obstacle.rect):
-                    alive_player.take_hit(game_time)
+                    if alive_player.take_hit(game_time):  # True only when a life is really lost
+                        damage_sound.play()  # Reto 16
 
         # The game ends when every active player has run out of lives
         if not any(p.is_alive() for p in active_players):

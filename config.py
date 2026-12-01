@@ -57,3 +57,8 @@ LIFE_POWERUP_IMAGE = "powerupBlue_shield.png"  # Life power-up
 BULLET_IMAGE = "laserBlue01.png"  # Laser image of the player shots
 BULLET_SPEED = 10  # Pixels per frame of the shots
 METEOR_POINTS = 5  # Extra points for destroying a meteor
+
+# Reto 16
+SHOOT_SOUND = "sfx_laser1.ogg"  # Sound when a player shoots
+EXPLOSION_SOUND = "explosion.wav"  # Sound when a meteor is destroyed
+DAMAGE_SOUND = "sfx_shieldDown.ogg"  # Sound when a player loses a life

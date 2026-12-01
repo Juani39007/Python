@@ -236,3 +236,18 @@ El jugador 1 dispara con **ESPACIO** y el jugador 2 con **F**. Si un disparo toc
 - En cada fotograma se mueve cada bala y se comprueba si toca algún meteorito. Si lo toca, se borran los dos y se suman `METEOR_POINTS`. Las balas que salen de la pantalla también se borran.
 - El bucle recorre `bullets[:]`, que es una copia de la lista, para poder borrar elementos de la lista original sin saltarse ninguno.
 - Nuevas constantes en `config.py`: `BULLET_IMAGE`, `BULLET_SPEED` y `METEOR_POINTS`.
+
+### Reto 16 — Sonidos
+
+Se han añadido tres sonidos: al **disparar**, al **destruir un meteorito** (explosión) y al **recibir daño**.
+
+| Momento                    | Archivo                             |
+|----------------------------|-------------------------------------|
+| Un jugador dispara         | `assets/Bonus/sfx_laser1.ogg`       |
+| Se destruye un meteorito   | `assets/Sounds/explosion.wav`       |
+| Un jugador pierde una vida | `assets/Bonus/sfx_shieldDown.ogg`   |
+
+- Los nombres de los archivos están en `config.py` (`SHOOT_SOUND`, `EXPLOSION_SOUND` y `DAMAGE_SOUND`).
+- En `main.py` cada sonido se carga una sola vez al empezar con `pygame.mixer.Sound(find_asset(...))`, y se reproduce con `.play()` en el momento adecuado.
+- El paquete de Kenney no trae ningún sonido de explosión, así que `explosion.wav` se ha generado con un pequeño script de Python.
+- `take_hit()` ya devolvía `True` solo cuando de verdad se pierde una vida (si el jugador es invulnerable devuelve `False`). Se usa para que el sonido de daño suene una vez y no en cada fotograma que el meteorito sigue tocando la nave.
