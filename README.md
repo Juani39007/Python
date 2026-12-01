@@ -295,3 +295,12 @@ Cada 6 segundos aparece una nave enemiga por arriba. Baja despacio moviéndose d
   - Las balas enemigas se mueven y, si tocan a un jugador, le quitan una vida (`take_hit`), suena el daño y la bala desaparece.
   - Todos los choques nuevos usan `pygame.sprite.collide_mask()`, igual que en el Reto 17.
 - Nuevas constantes en `config.py`: imagen, tamaño, velocidad, tiempo de aparición, tiempo entre disparos, imagen y velocidad del láser enemigo y puntos.
+
+### Reto 20 — Fondo en movimiento
+
+El fondo baja poco a poco, y así parece que la nave avanza por el espacio.
+
+- Nueva variable `background_y` en `main.py`: cuánto ha bajado el fondo. En cada fotograma se le suma `BACKGROUND_SPEED` (nueva constante en `config.py`).
+- El fondo se dibuja **dos veces**: una en `background_y` y otra justo encima (`background_y - altura`). Cuando el fondo baja, la copia de arriba tapa el hueco que queda en la parte superior.
+- Con el operador `%`, cuando `background_y` llega a la altura de la imagen vuelve a 0. En ese momento la imagen se ve igual que al principio, así que no se nota el salto y parece que el fondo no se acaba nunca.
+- El fondo no se mueve en pausa ni en Game Over.

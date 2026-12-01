@@ -16,6 +16,7 @@ clock = pygame.time.Clock()
 # Reto 14
 # Background image stretched to the width of the window (it is square, so it also covers the height)
 background = load_image(BACKGROUND_IMAGE, width=WIDTH)
+background_y = 0  # Reto 20: how far the background has moved down
 
 # Reto 16
 # Sound effects (find_asset looks for the file inside the assets folder)
@@ -259,8 +260,15 @@ while running:
         if num_players == 2 and player2.is_alive():
             player2.moveWASD()  # Update the second player's position
 
-    # Reto 14
-    screen.blit(background, (0, 0))  # Draw the space background
+    # Reto 20
+    # Move the background down. When it has moved its whole height it goes back to 0
+    if not paused and not game_over:
+        background_y = (background_y + BACKGROUND_SPEED) % background.get_height()
+    # Reto 14 + Reto 20
+    # Draw the background twice: one copy where it is now and another one just above it,
+    # so the gap that appears at the top when it moves down is always covered
+    screen.blit(background, (0, background_y))
+    screen.blit(background, (0, background_y - background.get_height()))
 
     # Player count selection screen
     if selecting_players:
