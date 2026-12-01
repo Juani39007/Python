@@ -278,3 +278,20 @@ Al destruir un meteorito grande (40 píxeles o más) se rompe en **dos trozos de
 - Nuevo método `split()`: si el meteorito mide menos de `METEOR_SPLIT_SIZE` devuelve una lista vacía. Si no, devuelve una lista con dos meteoritos nuevos de la mitad de tamaño, uno con velocidad lateral negativa (izquierda) y otro positiva (derecha).
 - En `main.py`, al destruir un meteorito se añade `obstacles.extend(obstacle.split())`, que mete los trozos en la lista (o nada, si era pequeño).
 - Nuevas constantes en `config.py`: `METEOR_SPLIT_SIZE` y `METEOR_PIECE_SPEED`.
+
+### Reto 19 — Naves enemigas que disparan
+
+Cada 6 segundos aparece una nave enemiga por arriba. Baja despacio moviéndose de lado a lado, rebota en los bordes y dispara láseres rojos hacia abajo. Un disparo la destruye y da **10 puntos**. Si un láser enemigo o la nave tocan al jugador, este pierde una vida.
+
+- Nueva clase `Enemy` en `enemy.py`:
+  - `move()`: baja 1 píxel por fotograma y se mueve `speed_x` en horizontal. Si toca un borde, `speed_x` cambia de signo y la nave va hacia el otro lado.
+  - `can_shoot(now)`: devuelve `True` si han pasado `ENEMY_SHOOT_DELAY` milisegundos desde su último disparo.
+  - `shoot(now)`: crea un `Bullet` en la parte de abajo de la nave con velocidad positiva, así que baja. Se reutiliza la misma clase de las balas del jugador.
+  - `is_off_screen()`: dice si la nave ya ha salido por abajo, para borrarla.
+- En `main.py`:
+  - Nuevas listas `enemies` y `enemy_bullets`, y un temporizador de aparición (`last_enemy_spawn_time`) igual que el de los meteoritos.
+  - Las balas del jugador comprueban primero los meteoritos y, si no han tocado ninguno, los enemigos.
+  - En cada fotograma se mueve cada enemigo, dispara si le toca y se comprueba si choca con algún jugador.
+  - Las balas enemigas se mueven y, si tocan a un jugador, le quitan una vida (`take_hit`), suena el daño y la bala desaparece.
+  - Todos los choques nuevos usan `pygame.sprite.collide_mask()`, igual que en el Reto 17.
+- Nuevas constantes en `config.py`: imagen, tamaño, velocidad, tiempo de aparición, tiempo entre disparos, imagen y velocidad del láser enemigo y puntos.

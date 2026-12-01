@@ -5,6 +5,7 @@ from obstacle import Obstacle
 from powerup import PowerUp
 from scores import top_scores, save_score
 from assets import load_image, find_asset
+from enemy import Enemy
 
 # Initialize Pygame
 pygame.init()
@@ -34,12 +35,16 @@ obstacles = [] # List to store obstacles
 powerups = []  # List to store the power-ups falling on screen
 # Reto 15
 bullets = []  # Shots fired by the players
+# Reto 19
+enemies = []  # Enemy ships on screen
+enemy_bullets = []  # Shots fired by the enemies
 
 # Game clock: milliseconds of real play. It only advances while the game is running,
 # so pauses, menus and the game over screen never count towards any timer.
 game_time = 0
 last_obstacle_spawn_time = 0  # Game time when the last obstacle was spawned
 last_powerup_spawn_time = 0  # Game time when the last power-up was spawned
+last_enemy_spawn_time = 0  # Reto 19: game time when the last enemy was spawned
 
 score = 0  # Initialize the score
 best_scores = top_scores()  # Top scores read from scores.txt when the game starts
@@ -73,6 +78,7 @@ while running:
                 game_time = 0
                 last_obstacle_spawn_time = 0
                 last_powerup_spawn_time = 0
+                last_enemy_spawn_time = 0  # Reto 19
         # Name entry after a game over: letters build the name, BACKSPACE deletes, ENTER saves
         elif entering_name:
             if event.type == pygame.KEYDOWN:
@@ -109,6 +115,8 @@ while running:
             obstacles = []
             powerups = []
             bullets = []  # Reto 15
+            enemies = []  # Reto 19
+            enemy_bullets = []  # Reto 19
             for each_player in (player, player2):
                 each_player.reset_position()
                 each_player.reset_lives()
@@ -137,6 +145,12 @@ while running:
         if game_time - last_powerup_spawn_time > POWERUP_SPAWN_DELAY:
             powerups.append(PowerUp())
             last_powerup_spawn_time = game_time
+
+        # Reto 19
+        # ENEMIES spawning logic
+        if game_time - last_enemy_spawn_time > ENEMY_SPAWN_DELAY:
+            enemies.append(Enemy(game_time))
+            last_enemy_spawn_time = game_time
 
         # Players that still have lives left
         alive_players = [p for p in active_players if p.is_alive()]
@@ -174,6 +188,16 @@ while running:
                     high_score = max(high_score, score)
                     hit = True
                     break  # One bullet only destroys one meteor
+            # Reto 19: if the bullet did not hit a meteor, check the enemies
+            if not hit:
+                for enemy in enemies[:]:
+                    if pygame.sprite.collide_mask(bullet, enemy):
+                        enemies.remove(enemy)
+                        score += ENEMY_POINTS
+                        high_score = max(high_score, score)
+                        explosion_sound.play()
+                        hit = True
+                        break
             if hit or bullet.is_off_screen():
                 bullets.remove(bullet)
 
@@ -185,6 +209,32 @@ while running:
                 if pygame.sprite.collide_mask(alive_player, obstacle):  # Reto 17: precise collision
                     if alive_player.take_hit(game_time):  # True only when a life is really lost
                         damage_sound.play()  # Reto 16
+
+        # Reto 19
+        # Move the enemies and let them shoot. Touching an enemy costs a life
+        for enemy in enemies[:]:
+            enemy.move()
+            if enemy.can_shoot(game_time):
+                enemy_bullets.append(enemy.shoot(game_time))
+            for alive_player in alive_players:
+                if pygame.sprite.collide_mask(alive_player, enemy):
+                    if alive_player.take_hit(game_time):
+                        damage_sound.play()
+            if enemy.is_off_screen():
+                enemies.remove(enemy)
+
+        # Reto 19
+        # Move the enemy shots. A shot that touches a player costs a life and disappears
+        for enemy_bullet in enemy_bullets[:]:
+            enemy_bullet.move()
+            hit = False
+            for alive_player in alive_players:
+                if pygame.sprite.collide_mask(alive_player, enemy_bullet):
+                    if alive_player.take_hit(game_time):
+                        damage_sound.play()
+                    hit = True
+            if hit or enemy_bullet.is_off_screen():
+                enemy_bullets.remove(enemy_bullet)
 
         # The game ends when every active player has run out of lives
         if not any(p.is_alive() for p in active_players):
@@ -245,6 +295,12 @@ while running:
     # Reto 15
     for bullet in bullets:
         bullet.draw(screen)  # Draw each shot
+
+    # Reto 19
+    for enemy in enemies:
+        enemy.draw(screen)  # Draw each enemy ship
+    for enemy_bullet in enemy_bullets:
+        enemy_bullet.draw(screen)  # Draw each enemy shot
 
     # Display the score
 

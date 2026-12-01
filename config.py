@@ -69,3 +69,13 @@ METEOR_MAX_ROTATION = 3  # Maximum degrees a meteor rotates per frame
 # Reto 18
 METEOR_SPLIT_SIZE = 40  # Meteors of this size or bigger break into two pieces
 METEOR_PIECE_SPEED = 2  # Sideways speed of each piece (one goes left and the other right)
+
+# Reto 19
+ENEMY_IMAGE = "enemyRed1.png"  # Enemy ship image
+ENEMY_WIDTH = 50  # Width of the enemy ship image
+ENEMY_SPEED = 2  # Sideways speed of the enemies (pixels per frame)
+ENEMY_SPAWN_DELAY = 6000  # Milliseconds between enemies
+ENEMY_SHOOT_DELAY = 1500  # Milliseconds between two shots of the same enemy
+ENEMY_BULLET_IMAGE = "laserRed01.png"  # Laser image of the enemy shots
+ENEMY_BULLET_SPEED = 6  # Pixels per frame of the enemy shots (positive = down)
+ENEMY_POINTS = 10  # Points for destroying an enemy
