@@ -14,6 +14,8 @@ Juego en Python con Pygame. Punto de entrada: `main.py`.
 - `obstacle.py`: clase `Obstacle` (aparición aleatoria, caída y dibujado).
 - `powerup.py`: clase `PowerUp` (objetos especiales: velocidad, vida y escudo).
 - `scores.py`: lectura y guardado de récords en `scores.txt` (no versionado).
+- `bullet.py`: clase `Bullet` (disparos del jugador y de los enemigos).
+- `enemy.py`: clase `Enemy` (naves enemigas que disparan).
 
 ## Ejecución
 

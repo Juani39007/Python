@@ -4,7 +4,7 @@ HEIGHT = 600
 FPS = 60
 BACKGROUND_COLOR = (0, 0, 0)  # Black background
 # Reto 14
-BACKGROUND_IMAGE = "darkPurple.png"  # Space image used as background
+BACKGROUND_IMAGE = "purple.png"  # Space image used as background
 # Reto 20
 BACKGROUND_SPEED = 1  # Pixels per frame that the background moves down
 PLAYER_COLOR = (60, 140, 255)  # Blue player
